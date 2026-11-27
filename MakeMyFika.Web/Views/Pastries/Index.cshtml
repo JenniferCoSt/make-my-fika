@@ -1,8 +1,15 @@
+@model IEnumerable<Pastry>
+
 @{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Bakverksdisken";
 }
 
 <div class="text-center">
     <h1>Bakverksdisken!</h1>
     <h2 class="display-4">Time to build your fika!</h2>
 </div>
+
+@foreach (Pastry pastry in Model)
+{
+    <p>Bakverk: @pastry.Name, Betyg: @pastry.Rating, Topping: @pastry.Topping</p>
+}
