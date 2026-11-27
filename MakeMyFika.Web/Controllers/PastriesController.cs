@@ -28,6 +28,8 @@ public class PastriesController : Controller
     [HttpPost]
     public IActionResult Create(PastryRequestDto pastryRequest)
     {
+        if (!ModelState.IsValid) return View(pastryRequest);
+
         _pastryRepository.Create(PastryMapper.ToPastry(pastryRequest));
 
         return RedirectToAction(nameof(Index));
