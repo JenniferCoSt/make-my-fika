@@ -1,4 +1,4 @@
-using MakeMyFika.Web.Client;
+using MakeMyFika.Web.Clients;
 using MakeMyFika.Web.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
