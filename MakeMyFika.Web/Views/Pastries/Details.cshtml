@@ -1,0 +1,14 @@
+@model Pastry
+
+<h1>@Model.Name</h1>
+<p>Rating: @Model.Rating</p>
+<p>Topping: @Model.Topping</p>
+
+@foreach (string ingredient in @Model.Ingredients)
+{
+    <p>@ingredient</p>
+}
+
+<p>Recommendation: @ViewBag.Recommendation</p>
+
+<a asp-action="Index" class="btn btn-secondary">Startsida</a>
