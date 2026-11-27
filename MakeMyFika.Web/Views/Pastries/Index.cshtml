@@ -9,7 +9,16 @@
     <h2 class="display-4">Time to build your fika!</h2>
 </div>
 
-@foreach (Pastry pastry in Model)
-{
-    <p>Bakverk: @pastry.Name, Betyg: @pastry.Rating, Topping: @pastry.Topping</p>
-}
+<div class="row">
+    @foreach (Pastry pastry in Model)
+    {
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <p class="card-title">Bakverk: @pastry.Name</p>
+                    <p class="card-text">Betyg: @pastry.Rating, Topping: @pastry.Topping</p>
+                </div>
+            </div>
+        </div>
+    }
+</div>
