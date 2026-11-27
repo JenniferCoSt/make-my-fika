@@ -6,7 +6,7 @@
 
 <div class="text-center">
     <h1>Bakverksdisken!</h1>
-    <h2 class="display-4">Time to build your fika!</h2>
+    <h2 class="display-4">Dags för fika!</h2>
 </div>
 
 <div class="row">
@@ -17,7 +17,7 @@
                 <div class="card-body">
                     <p class="card-title">Bakverk: @pastry.Name</p>
                     <p class="card-text">Betyg: @pastry.Rating, Topping: @pastry.Topping</p>
-                    <button type="button" asp-action="Details" asp-route-id="@pastry.Id">Var ska jag fika?</button>
+                    <a asp-action="Details" asp-route-id="@pastry.Id" class="btn btn-primary">Var ska jag fika?</a>
                 </div>
             </div>
         </div>
