@@ -1,3 +1,4 @@
+using MakeMyFika.Web.Client;
 using MakeMyFika.Web.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -5,6 +6,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 builder.Services.AddSingleton<IPastryRepository, PastryRepository>();
+builder.Services.AddHttpClient<WeatherClient>();
 
 var app = builder.Build();
 
