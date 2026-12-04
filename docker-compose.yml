@@ -1,0 +1,30 @@
+services:
+  mssql-db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    ports:
+      - "1433:1433"
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${DB_PASSWORD}
+      MSSQL_PID: Developer
+    volumes:
+      - mssql-data:/var/opt/mssql
+    healthcheck:
+      test: /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P "$$MSSQL_SA_PASSWORD" -Q "SELECT 1" || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+
+  make-my-fika:
+    build: ./MakeMyFika.Web
+    ports:
+      - "8080:8080"
+    environment:
+      ConnectionStrings__Default: ${CONNECTION_STRING}
+    depends_on:
+      mssql-db:
+        condition: service_healthy
+volumes:
+  mssql-data:
