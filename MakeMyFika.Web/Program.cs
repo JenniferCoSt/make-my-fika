@@ -1,5 +1,7 @@
 using MakeMyFika.Web.Clients;
+using MakeMyFika.Web.Data;
 using MakeMyFika.Web.Repositories;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -8,7 +10,18 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddSingleton<IPastryRepository, PastryRepository>();
 builder.Services.AddHttpClient<WeatherClient>();
 
+builder.Services.AddDbContext<FikaDbContext>(options =>
+{
+    options.UseSqlServer(builder.Configuration.GetConnectionString("Default"));
+});
+
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<FikaDbContext>();
+    await db.Database.MigrateAsync();
+}
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
