@@ -5,7 +5,7 @@ namespace MakeMyFika.Web.Repositories;
 public interface IPastryRepository
 {
     Pastry Create(Pastry pastry);
-    Pastry? GetById(string id);
+    Pastry? GetById(int id);
     IEnumerable<Pastry> GetAll();
 
 }

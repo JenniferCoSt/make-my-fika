@@ -41,7 +41,7 @@ public class PastriesController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    public async Task<IActionResult> Details(string id)
+    public async Task<IActionResult> Details(int id)
     {
         var pastry = _pastryRepository.GetById(id);
         if (pastry == null) return NotFound();

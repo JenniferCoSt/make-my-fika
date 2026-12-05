@@ -26,7 +26,7 @@ namespace MakeMyFika.Web.Controllers
 
 
         [HttpGet("{id}")]
-        public ActionResult<PastryResponseDto> GetOnePastry(string id)
+        public ActionResult<PastryResponseDto> GetOnePastry(int id)
         {
             var pastry = _pastryRepository.GetById(id);
             if (pastry == null) return NotFound();
