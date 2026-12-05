@@ -1,6 +1,5 @@
 using MakeMyFika.Web.DTOs;
-using MakeMyFika.Web.Repositories;
-using Microsoft.AspNetCore.Http;
+using MakeMyFika.Web.Services;
 using Microsoft.AspNetCore.Mvc;
 
 namespace MakeMyFika.Web.Controllers
@@ -9,39 +8,36 @@ namespace MakeMyFika.Web.Controllers
     [ApiController]
     public class PastriesApiController : ControllerBase
     {
-        private readonly IPastryRepository _pastryRepository;
+        private readonly IPastryService _pastryService;
 
-        public PastriesApiController(IPastryRepository pastryRepository)
+        public PastriesApiController(IPastryService pastryService)
         {
-            _pastryRepository = pastryRepository;
+            _pastryService = pastryService;
         }
 
         [HttpGet]
-        public ActionResult<List<PastryResponseDto>> GetAll()
+        public async Task<ActionResult<IEnumerable<PastryResponseDto>>> GetAll()
         {
-            var pastries = _pastryRepository.GetAll().Select((p) => PastryMapper.ToPastryResponse(p)).ToList();
+            var pastries = await _pastryService.GetAllAsync();
 
-            return pastries;
+            return Ok(pastries);
         }
 
 
         [HttpGet("{id}")]
-        public ActionResult<PastryResponseDto> GetOnePastry(int id)
+        public async Task<ActionResult<PastryResponseDto>> GetOnePastry(int id)
         {
-            var pastry = _pastryRepository.GetById(id);
+            var pastry = await _pastryService.GetByIdAsync(id);
             if (pastry == null) return NotFound();
-            var response = PastryMapper.ToPastryResponse(pastry);
-            return Ok(response);
+            return Ok(pastry);
         }
 
 
         [HttpPost]
-        public IActionResult Create(PastryRequestDto pastryRequest)
+        public async Task<IActionResult> Create(PastryRequestDto pastryRequest)
         {
-            var pastry = PastryMapper.ToPastry(pastryRequest);
-            _pastryRepository.Create(pastry);
-            var response = PastryMapper.ToPastryResponse(pastry);
-            return CreatedAtAction(nameof(GetOnePastry), new { id = pastry.Id }, response);
+            var pastry = await _pastryService.CreateAsync(pastryRequest);
+            return CreatedAtAction(nameof(GetOnePastry), new { id = pastry.Id }, pastry);
         }
     }
 }
