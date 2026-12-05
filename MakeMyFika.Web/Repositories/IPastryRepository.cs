@@ -4,8 +4,8 @@ namespace MakeMyFika.Web.Repositories;
 
 public interface IPastryRepository
 {
-    Pastry Create(Pastry pastry);
-    Pastry? GetById(int id);
-    IEnumerable<Pastry> GetAll();
-
+    Task<Pastry> CreateAsync(Pastry pastry);
+    Task<Pastry?> GetByIdAsync(int id);
+    Task<IEnumerable<Pastry>> GetAllAsync();
+    Task<List<Ingredient>> GetIngredientsByNameAsync(List<string> ingredients);
 }
