@@ -1,4 +1,4 @@
-@model Pastry
+@model PastryResponseDto
 
 <h1>@Model.Name</h1>
 <p>Topping: @Model.Topping</p>
@@ -6,9 +6,9 @@
 
 <p>Ingredienter: </p>
 <ul>
-    @foreach (var pastryIngredient in Model.Ingredients)
+    @foreach (string ingredient in Model.Ingredients)
     {
-        <li>@pastryIngredient.Ingredient.Name</li>
+        <li>@ingredient</li>
     }
 </ul>
 

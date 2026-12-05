@@ -1,4 +1,4 @@
-@model IEnumerable<Pastry>
+@model IEnumerable<PastryResponseDto>
 
 @{
     ViewData["Title"] = "Bakverksdisken";
@@ -10,7 +10,7 @@
 </div>
 
 <div class="row">
-    @foreach (Pastry pastry in Model)
+    @foreach (PastryResponseDto pastry in Model)
     {
         <div class="col-md-4 mb-3">
             <div class="card">
