@@ -6,9 +6,9 @@
 
 <p>Ingredienter: </p>
 <ul>
-    @foreach (string ingredient in @Model.Ingredients)
+    @foreach (var pastryIngredient in Model.Ingredients)
     {
-        <li>@ingredient</li>
+        <li>@pastryIngredient.Ingredient.Name</li>
     }
 </ul>
 
