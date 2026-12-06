@@ -36,6 +36,9 @@ namespace MakeMyFika.Web.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Name")
+                        .IsUnique();
+
                     b.ToTable("Ingredients");
 
                     b.HasData(
@@ -108,6 +111,9 @@ namespace MakeMyFika.Web.Migrations
                         .HasColumnType("nvarchar(20)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
 
                     b.ToTable("Pastries");
 
