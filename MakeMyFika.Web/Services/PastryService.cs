@@ -15,9 +15,15 @@ public class PastryService : IPastryService
 
     public async Task<PastryResponseDto> CreateAsync(PastryRequestDto pastryRequest)
     {
+        var cleanedIngredients = pastryRequest.Ingredients
+        .Select(i => i.ToLower().Trim())
+        .Distinct()
+        .ToList();
 
-        var existingIngredients = await _repository.GetIngredientsByNameAsync(pastryRequest.Ingredients);
-        var pastry = PastryMapper.ToPastry(pastryRequest);
+        var cleanedDto = pastryRequest with { Name = pastryRequest.Name.Trim(), Ingredients = cleanedIngredients };
+
+        var existingIngredients = await _repository.GetIngredientsByNameAsync(cleanedIngredients);
+        var pastry = PastryMapper.ToPastry(cleanedDto);
 
         foreach (var pi in pastry.Ingredients)
         {
