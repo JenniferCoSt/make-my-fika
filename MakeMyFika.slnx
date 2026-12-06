@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="MakeMyFika.Tests/MakeMyFika.Tests.csproj" />
   <Project Path="MakeMyFika.Web/MakeMyFika.Web.csproj" />
 </Solution>
