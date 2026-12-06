@@ -23,6 +23,8 @@ public class PastryRepository : IPastryRepository
     public async Task<IEnumerable<Pastry>> GetAllAsync()
     {
         return await _context.Pastries
+        .Include(p => p.Ingredients)
+        .ThenInclude(pi => pi.Ingredient)
         .ToListAsync();
     }
     public async Task<Pastry?> GetByIdAsync(int id)

@@ -41,7 +41,7 @@ public class PastryService : IPastryService
     public async Task<IEnumerable<PastryResponseDto>> GetAllAsync()
     {
         var pastries = await _repository.GetAllAsync();
-        return pastries.Select(PastryMapper.ToPastryResponse);
+        return pastries.Select(PastryMapper.ToPastryResponse).ToList();
     }
 
     public async Task<PastryResponseDto?> GetByIdAsync(int id)
