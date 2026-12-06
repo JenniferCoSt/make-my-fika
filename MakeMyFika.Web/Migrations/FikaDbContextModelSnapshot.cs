@@ -37,6 +37,53 @@ namespace MakeMyFika.Web.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Ingredients");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "vetemjöl"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "smör"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "kanel"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "socker"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "kakao"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Name = "mandelmassa"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Name = "grädde"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Name = "saffran"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Name = "kardemumma"
+                        });
                 });
 
             modelBuilder.Entity("MakeMyFika.Web.Models.Pastry", b =>
@@ -63,6 +110,43 @@ namespace MakeMyFika.Web.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Pastries");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Kanelbulle",
+                            Rating = 3,
+                            Topping = "Parlsocker"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Kladdkaka",
+                            Rating = 5,
+                            Topping = "Florsocker"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Semla",
+                            Rating = 4,
+                            Topping = "Gradde"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Choklad Cupcake",
+                            Rating = 2,
+                            Topping = "Glasyr"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "Lussekatt",
+                            Rating = 5,
+                            Topping = "None"
+                        });
                 });
 
             modelBuilder.Entity("MakeMyFika.Web.Models.PastryIngredient", b =>
@@ -81,6 +165,110 @@ namespace MakeMyFika.Web.Migrations
                     b.HasIndex("IngredientId");
 
                     b.ToTable("PastryIngredients");
+
+                    b.HasData(
+                        new
+                        {
+                            PastryId = 1,
+                            IngredientId = 1,
+                            Amount = "8 dl"
+                        },
+                        new
+                        {
+                            PastryId = 1,
+                            IngredientId = 2,
+                            Amount = "150 g"
+                        },
+                        new
+                        {
+                            PastryId = 1,
+                            IngredientId = 3,
+                            Amount = "2 msk"
+                        },
+                        new
+                        {
+                            PastryId = 1,
+                            IngredientId = 4,
+                            Amount = "1 dl"
+                        },
+                        new
+                        {
+                            PastryId = 2,
+                            IngredientId = 1,
+                            Amount = "1 dl"
+                        },
+                        new
+                        {
+                            PastryId = 2,
+                            IngredientId = 2,
+                            Amount = "100 g"
+                        },
+                        new
+                        {
+                            PastryId = 2,
+                            IngredientId = 5,
+                            Amount = "4 msk"
+                        },
+                        new
+                        {
+                            PastryId = 3,
+                            IngredientId = 1,
+                            Amount = "6 dl"
+                        },
+                        new
+                        {
+                            PastryId = 3,
+                            IngredientId = 9,
+                            Amount = "1 tsk"
+                        },
+                        new
+                        {
+                            PastryId = 3,
+                            IngredientId = 6,
+                            Amount = "200 g"
+                        },
+                        new
+                        {
+                            PastryId = 3,
+                            IngredientId = 7,
+                            Amount = "3 dl"
+                        },
+                        new
+                        {
+                            PastryId = 4,
+                            IngredientId = 1,
+                            Amount = "3 dl"
+                        },
+                        new
+                        {
+                            PastryId = 4,
+                            IngredientId = 5,
+                            Amount = "3 msk"
+                        },
+                        new
+                        {
+                            PastryId = 4,
+                            IngredientId = 2,
+                            Amount = "100 g"
+                        },
+                        new
+                        {
+                            PastryId = 5,
+                            IngredientId = 1,
+                            Amount = "14 dl"
+                        },
+                        new
+                        {
+                            PastryId = 5,
+                            IngredientId = 2,
+                            Amount = "150 g"
+                        },
+                        new
+                        {
+                            PastryId = 5,
+                            IngredientId = 8,
+                            Amount = "1 g"
+                        });
                 });
 
             modelBuilder.Entity("MakeMyFika.Web.Models.PastryIngredient", b =>
