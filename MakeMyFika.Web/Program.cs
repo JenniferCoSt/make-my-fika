@@ -1,13 +1,15 @@
 using MakeMyFika.Web.Clients;
 using MakeMyFika.Web.Data;
 using MakeMyFika.Web.Repositories;
+using MakeMyFika.Web.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
-builder.Services.AddSingleton<IPastryRepository, PastryRepository>();
+builder.Services.AddScoped<IPastryRepository, PastryRepository>();
+builder.Services.AddScoped<IPastryService, PastryService>();
 builder.Services.AddHttpClient<WeatherClient>();
 
 builder.Services.AddDbContext<FikaDbContext>(options =>
