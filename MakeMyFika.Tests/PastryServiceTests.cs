@@ -14,10 +14,10 @@ public class PastryServiceTests
     {
         //Arrange
         var mock = new Mock<IPastryRepository>();
-        
+
         mock.Setup(repo => repo.CreateAsync(It.IsAny<Pastry>()).Result)
          .Returns((Pastry p) => p);
-         mock.Setup(repo => repo.GetIngredientsByNameAsync(It.IsAny<List<string>>()).Result).Returns(new List<Ingredient>());
+        mock.Setup(repo => repo.GetIngredientsByNameAsync(It.IsAny<List<string>>()).Result).Returns(new List<Ingredient>());
 
         var pastryRequest = new PastryRequestDto
         {

@@ -17,9 +17,10 @@ public class WeatherClient
     {
         try
         {
-        var response = await _httpClient.GetFromJsonAsync<WeatherResponse>(BASE_URL + "/forecast?latitude=59.33&longitude=18.07&current=temperature_2m,precipitation,wind_speed_10m");
-        return response; 
-        } catch
+            var response = await _httpClient.GetFromJsonAsync<WeatherResponse>(BASE_URL + "/forecast?latitude=59.33&longitude=18.07&current=temperature_2m,precipitation,wind_speed_10m");
+            return response;
+        }
+        catch
         {
             return null;
         }

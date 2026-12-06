@@ -32,12 +32,14 @@ public class PastryRepositoryDbTests(DatabaseFixture fixture)
         using var tx = await context.Database.BeginTransactionAsync();
         var repository = new PastryRepository(context);
 
-        var pastry = new Pastry { 
-            Name = "Kolasnittar", 
-            Ingredients = [new PastryIngredient { 
-                Ingredient = new Ingredient { 
-                    Name = "sirap"}}]};
-        
+        var pastry = new Pastry
+        {
+            Name = "Kolasnittar",
+            Ingredients = [new PastryIngredient {
+                Ingredient = new Ingredient {
+                    Name = "sirap"}}]
+        };
+
         await repository.CreateAsync(pastry);
 
         context.ChangeTracker.Clear();
