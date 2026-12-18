@@ -1,5 +1,41 @@
+/* ==========================================================
+   Make My Fika – varm och mysig café-styling ovanpå Bootstrap
+   Ersätter innehållet i wwwroot/css/site.css
+   ========================================================== */
+
+/* Typsnitt: rundad rubrikfont + läsvänlig brödtext */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700&display=swap');
+
+/* ---------- Färgpalett ---------- */
+:root {
+  --fika-cream: #fbf6ee;
+  --fika-cream-dark: #f3e9d9;
+  --fika-paper: #fffdf9;
+  --fika-espresso: #3e2c23;
+  --fika-mocha: #6b4f3f;
+  --fika-caramel: #c8813a;
+  --fika-caramel-dark: #a9692b;
+  --fika-cinnamon: #a0522d;
+  --fika-sage: #8a9a5b;
+  --fika-border: #e8dccb;
+
+  /* Låt Bootstraps egna variabler följa paletten */
+  --bs-body-bg: var(--fika-cream);
+  --bs-body-color: var(--fika-espresso);
+  --bs-body-font-family: 'Nunito', system-ui, sans-serif;
+  --bs-link-color: var(--fika-cinnamon);
+  --bs-link-color-rgb: 160, 82, 45;
+  --bs-link-hover-color: var(--fika-caramel-dark);
+  --bs-link-hover-color-rgb: 169, 105, 43;
+  --bs-border-color: var(--fika-border);
+  --bs-secondary-color: var(--fika-mocha);
+}
+
+/* ---------- Grund (från mallen, behålls) ---------- */
 html {
   font-size: 14px;
+  position: relative;
+  min-height: 100%;
 }
 
 @media (min-width: 768px) {
@@ -8,24 +44,202 @@ html {
   }
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
-}
-
 body {
   margin-bottom: 60px;
+  background-color: var(--fika-cream);
+  color: var(--fika-espresso);
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+/* ---------- Rubriker ---------- */
+h1, h2, h3, h4, h5, h6,
+.navbar-brand {
+  font-family: 'Fraunces', Georgia, serif;
+  color: var(--fika-espresso);
+  font-weight: 700;
+}
+
+h1 {
+  margin-bottom: 1.25rem;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  background-color: var(--fika-paper) !important;
+  border-bottom: 1px solid var(--fika-border) !important;
+  box-shadow: 0 2px 10px rgba(62, 44, 35, 0.06);
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+  color: var(--fika-cinnamon) !important;
+}
+
+.navbar-brand::before {
+  content: "☕ ";
+}
+
+.navbar .nav-link {
+  color: var(--fika-mocha) !important;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem !important;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.navbar .nav-link:hover {
+  background-color: var(--fika-cream-dark);
+  color: var(--fika-espresso) !important;
+}
+
+/* ---------- Knappar ---------- */
+.btn {
+  border-radius: 999px;
+  font-weight: 600;
+  padding: 0.45rem 1.2rem;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--fika-caramel);
+  --bs-btn-border-color: var(--fika-caramel);
+  --bs-btn-hover-bg: var(--fika-caramel-dark);
+  --bs-btn-hover-border-color: var(--fika-caramel-dark);
+  --bs-btn-active-bg: var(--fika-cinnamon);
+  --bs-btn-active-border-color: var(--fika-cinnamon);
+  --bs-btn-disabled-bg: var(--fika-caramel);
+  --bs-btn-disabled-border-color: var(--fika-caramel);
+}
+
+.btn-secondary,
+.btn-outline-primary {
+  --bs-btn-color: var(--fika-cinnamon);
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: var(--fika-caramel);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--fika-caramel);
+  --bs-btn-hover-border-color: var(--fika-caramel);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--fika-caramel-dark);
+  --bs-btn-active-border-color: var(--fika-caramel-dark);
+}
+
+.btn-success {
+  --bs-btn-bg: var(--fika-sage);
+  --bs-btn-border-color: var(--fika-sage);
+  --bs-btn-hover-bg: #74844a;
+  --bs-btn-hover-border-color: #74844a;
+}
+
+/* ---------- Kort ---------- */
+.card {
+  background-color: var(--fika-paper);
+  border: 1px solid var(--fika-border);
+  border-radius: 1rem;
+  box-shadow: 0 4px 14px rgba(62, 44, 35, 0.07);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(62, 44, 35, 0.12);
+}
+
+.card-title {
+  font-family: 'Fraunces', Georgia, serif;
+  color: var(--fika-cinnamon);
+}
+
+.card-img-top {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* ---------- Tabeller (t.ex. scaffoldade listor) ---------- */
+.table {
+  --bs-table-bg: var(--fika-paper);
+  --bs-table-striped-bg: var(--fika-cream);
+  --bs-table-hover-bg: var(--fika-cream-dark);
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(62, 44, 35, 0.07);
+}
+
+.table thead th {
+  background-color: var(--fika-cream-dark);
+  color: var(--fika-mocha);
+  font-weight: 700;
+  border-bottom: 2px solid var(--fika-caramel);
+}
+
+.table td,
+.table th {
+  padding: 0.85rem 1rem;
+  vertical-align: middle;
+}
+
+/* ---------- Formulär ---------- */
+.form-control,
+.form-select {
+  background-color: var(--fika-paper);
+  border: 1px solid var(--fika-border);
+  border-radius: 0.75rem;
+  padding: 0.6rem 0.9rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--fika-caramel);
+}
+
+.form-label,
+.control-label {
+  font-weight: 600;
+  color: var(--fika-mocha);
+}
+
+.text-danger {
+  color: var(--fika-cinnamon) !important;
+}
+
+/* Fokusmarkering i fika-färg (ersätter mallens blå) */
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem #fff, 0 0 0 0.25rem rgba(200, 129, 58, 0.45);
+}
+
+/* ---------- Detaljsida / rekommendation ---------- */
+dl dt {
+  color: var(--fika-mocha);
+  font-weight: 700;
+}
+
+.alert-info {
+  --bs-alert-bg: #f6ecd9;
+  --bs-alert-border-color: var(--fika-caramel);
+  --bs-alert-color: var(--fika-espresso);
+  border-radius: 1rem;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  background-color: var(--fika-paper);
+  border-top: 1px solid var(--fika-border) !important;
+  color: var(--fika-mocha) !important;
+  line-height: 60px;
+}
+
+/* ---------- Mallens placeholder-regel (behålls) ---------- */
+.form-floating > .form-control-plaintext::placeholder,
+.form-floating > .form-control::placeholder {
   color: var(--bs-secondary-color);
   text-align: end;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+.form-floating > .form-control-plaintext:focus::placeholder,
+.form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
